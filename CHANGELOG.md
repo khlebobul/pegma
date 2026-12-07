@@ -1,3 +1,10 @@
+## [1.11.8]
+
+#### Improvements
+
+- Added app name, OS version, device model, app version, and build number to feedback emails.
+- Bumped the app and iOS version to 1.11.8 (build 44).
+
 ## [1.11.7]
 
 #### Technical Improvements

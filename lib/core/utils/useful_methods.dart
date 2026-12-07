@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 Future<void> sendEmail(
@@ -7,26 +10,48 @@ Future<void> sendEmail(
   String email,
   String subject,
 ) async {
+  final info = await PackageInfo.fromPlatform();
+  var device = <String, String>{};
+  try {
+    device =
+        await const MethodChannel('pegma/device_info')
+            .invokeMapMethod<String, String>('getInfo') ??
+        {};
+  } on Exception {
+    // Device diagnostics must not prevent opening a feedback email.
+  }
+  final osName = device['osName'] ?? Platform.operatingSystem;
+  final body =
+      '\n\n--------------------------------------\n'
+      'Application Name: ${info.appName}\n'
+      '$osName: ${device['osVersion'] ?? 'unknown'}\n'
+      'Device Model: ${device['model'] ?? 'unknown'}\n'
+      'App Version: ${info.version}\n'
+      'App Build: ${info.buildNumber}';
   final Uri emailLaunchUri = Uri(
     scheme: 'mailto',
     path: email,
-    query: 'subject=${Uri.encodeComponent('$subject pegma')}',
+    query:
+        'subject=${Uri.encodeComponent('$subject pegma')}'
+        '&body=${Uri.encodeComponent(body)}',
   );
 
-  if (await canLaunchUrl(emailLaunchUri)) {
-    await launchUrl(emailLaunchUri);
-  } else {
-    await Clipboard.setData(ClipboardData(text: email));
-    // ignore: use_build_context_synchronously
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 5),
-        // ignore: use_build_context_synchronously
-        content: Text('email copied to clipboard'),
-      ),
-    );
+  try {
+    if (await launchUrl(emailLaunchUri, mode: LaunchMode.externalApplication)) {
+      return;
+    }
+  } on Exception {
+    // Copy the address when the platform cannot open a mail app.
   }
+  await Clipboard.setData(ClipboardData(text: email));
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(seconds: 5),
+      content: Text('email copied to clipboard'),
+    ),
+  );
 }
 
 Future<void> launchLinkUrl(String url) async {
