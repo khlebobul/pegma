@@ -10,7 +10,12 @@ Future<void> sendEmail(
   String email,
   String subject,
 ) async {
-  final info = await PackageInfo.fromPlatform();
+  PackageInfo? info;
+  try {
+    info = await PackageInfo.fromPlatform();
+  } on Exception {
+    // App metadata must not prevent opening a feedback email.
+  }
   var device = <String, String>{};
   try {
     device =
@@ -23,11 +28,11 @@ Future<void> sendEmail(
   final osName = device['osName'] ?? Platform.operatingSystem;
   final body =
       '\n\n--------------------------------------\n'
-      'Application Name: ${info.appName}\n'
+      'Application Name: ${info?.appName ?? 'unknown'}\n'
       '$osName: ${device['osVersion'] ?? 'unknown'}\n'
       'Device Model: ${device['model'] ?? 'unknown'}\n'
-      'App Version: ${info.version}\n'
-      'App Build: ${info.buildNumber}';
+      'App Version: ${info?.version ?? 'unknown'}\n'
+      'App Build: ${info?.buildNumber ?? 'unknown'}';
   final Uri emailLaunchUri = Uri(
     scheme: 'mailto',
     path: email,
