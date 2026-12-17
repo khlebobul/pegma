@@ -1,14 +1,12 @@
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino_ui;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart' as material_ui;
+import 'package:material_ui/material_ui.dart';
 import 'package:pegma/core/themes/app_theme.dart';
 import 'package:talker_riverpod_logger/talker_riverpod_logger.dart';
+
 import 'core/router/app_router.dart';
 import 'core/services/talker_service.dart';
-import 'generated/l10n.dart';
+import 'l10n/l10n.dart';
 import 'presentation/providers/settings/language_provider.dart';
 import 'presentation/providers/settings/theme_provider.dart';
 
@@ -57,16 +55,8 @@ class MainApp extends ConsumerWidget {
       darkTheme: UIThemes.darkTheme(),
       themeMode: themeMode,
       locale: locale,
-      localizationsDelegates: const [
-        S.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        // upgrader 14 reads these types; the delegates above stay for framework widgets.
-        material_ui.GlobalMaterialLocalizations.delegate,
-        cupertino_ui.GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: S.delegate.supportedLocales,
+      localizationsDelegates: S.localizationsDelegates,
+      supportedLocales: S.supportedLocales,
       title: 'Pegma',
     );
   }

@@ -1,3 +1,13 @@
+## [1.11.9]
+
+#### Technical Improvements
+
+- Migrated all six languages from intl_utils to Flutter gen-l10n and added tests for translations and placeholders.
+- Switched app widgets and the update dialog to shared Material and Cupertino localizations.
+- Updated the minimum Flutter version and CI to 3.50.2 for Material UI localization generation.
+- Updated Gradle to 9.5.0 and the Android Gradle plugin to 9.3.1.
+- Bumped the app and iOS version to 1.11.9 (build 45).
+
 ## [1.11.8]
 
 #### Improvements
