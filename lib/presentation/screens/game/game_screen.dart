@@ -1,10 +1,10 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pegma/core/themes/app_theme.dart';
-import 'package:pegma/generated/l10n.dart';
+import 'package:pegma/l10n/l10n.dart';
 import 'package:pegma/presentation/widgets/common/dialog_window.dart';
 import 'package:pegma/presentation/widgets/game/game_board.dart';
 import 'package:pegma/presentation/providers/completed_levels_provider.dart';

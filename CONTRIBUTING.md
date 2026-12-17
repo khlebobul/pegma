@@ -67,8 +67,10 @@ flutter run
 
 ### Localisation
 
-- Add new translations in the `lib/l10n/` directory.
-- Use the `intl` package to translate strings.
+- Add translations as ARB files in `lib/l10n/` (`intl_<language>.arb`).
+- `intl_en.arb` is the template. Keep message keys, placeholders, and plural forms in sync across locales.
+- `flutter pub get` regenerates the `S` class with `flutter gen-l10n`.
+- Read strings with `S.of(context)`.
 
 ### New levels
 

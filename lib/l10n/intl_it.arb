@@ -5,7 +5,7 @@
     "description": "descrizione del significato del nome dell'app",
     "placeholders": {
       "appName": {
-        "type": "string"
+        "type": "String"
       }
     }
   },

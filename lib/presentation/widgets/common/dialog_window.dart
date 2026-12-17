@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pegma/core/constants/app_constants.dart';
 import 'package:pegma/core/themes/app_theme.dart';
 import 'package:pegma/core/utils/useful_methods.dart';
-import 'package:pegma/generated/l10n.dart';
+import 'package:pegma/l10n/l10n.dart';
 import 'package:pegma/presentation/widgets/common/action_button.dart';
 
 enum DialogType {

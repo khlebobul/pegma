@@ -1,13 +1,14 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:pegma/core/themes/app_theme.dart';
 import 'package:pegma/core/constants/app_constants.dart';
 import 'package:pegma/core/utils/market_helper.dart';
 import 'package:pegma/core/utils/useful_methods.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:pegma/generated/l10n.dart';
+import 'package:pegma/l10n/l10n.dart';
+
 import '../../widgets/common/app_bar_widget.dart';
 import '../../widgets/common/info_paragraph.dart';
 import '../../widgets/common/action_button.dart';
@@ -16,10 +17,10 @@ import '../../widgets/common/edgy.dart';
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  Future<void> _shareApp() async {
+  Future<void> _shareApp(BuildContext context) async {
     await SharePlus.instance.share(
       ShareParams(
-        text: S.current.discoverPegmaAFreeOpensourceTakeOnTheClassicPeg,
+        text: S.of(context).discoverPegmaAFreeOpensourceTakeOnTheClassicPeg,
       ),
     );
   }
@@ -61,7 +62,7 @@ class AboutScreen extends StatelessWidget {
                 ActionButton(title: S.of(context).rateTheApp, onTap: _rateApp),
               ActionButton(
                 title: S.of(context).shareWithFriends,
-                onTap: _shareApp,
+                onTap: () => _shareApp(context),
               ),
               ActionButton(
                 title: S.of(context).projectWebsite,
