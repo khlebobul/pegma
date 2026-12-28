@@ -1,3 +1,11 @@
+## [1.11.10]
+
+#### Technical Improvements
+
+- Updated sqflite to 2.4.8 for saved games and completed levels, rate_my_app to 3.0.0 for rating requests, and Talker packages to 5.4.3.
+- Updated the screenshot editor to html-to-image 2.3.15, lucide-react 1.96.0, TypeScript 7.1.2, and newer Radix UI components.
+- Bumped the app and iOS version to 1.11.10 (build 46).
+
 ## [1.11.9]
 
 #### Technical Improvements
